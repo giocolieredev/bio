@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cri — Links</title>
+  <meta name="description" content="All links for Cri — developer, artist, musician. Projects, socials, and more.">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Cri — Links">
+  <meta property="og:description" content="Developer, artist, musician. All my links in one place.">
+  <meta property="og:image" content="https://crii.me/og-image.png">
+  <meta property="og:url" content="https://bio.crii.me">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@criime">
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23FF6B00'/><text x='4' y='24' font-family='monospace' font-size='20' font-weight='900' fill='white'>C</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root {
+      --orange: #FF6B00;
+      --orange-d: #CC5500;
+      --orange-l: #FF8C33;
+      --black: #0A0A0A;
+      --gray-800: #1A1A1A;
+      --gray-700: #2A2A2A;
+      --gray-600: #3A3A3A;
+      --gray-500: #6A6A6A;
+      --gray-400: #9A9A9A;
+      --white: #FAFAFA;
+      --font-head: 'Space Grotesk', sans-serif;
+      --font-mono: 'Space Mono', monospace;
+      --speed: 0.15s;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-head);
+      background: var(--black);
+      color: var(--white);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.6;
+    }
+
+    .scanlines {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9990;
+      background: repeating-linear-gradient(0deg, transparent, transparent 2px,
+        rgba(255,255,255,0.008) 2px, rgba(255,255,255,0.008) 4px);
+    }
+
+    /* ── Profile ── */
+    .profile {
+      padding: 48px 24px 32px;
+      text-align: center;
+      width: 100%;
+      max-width: 500px;
+    }
+
+    .avatar {
+      width: 100px;
+      height: 100px;
+      margin: 0 auto 20px;
+      border: 3px solid var(--orange);
+      overflow: hidden;
+      position: relative;
+    }
+    .avatar::before {
+      content: '';
+      position: absolute;
+      inset: -5px;
+      border: 3px solid var(--orange);
+      animation: pulse 2.5s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); border-color: var(--orange); }
+      50% { transform: scale(1.04); border-color: var(--white); }
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .name {
+      font-family: var(--font-mono);
+      font-size: clamp(1.5rem, 5vw, 2rem);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .name span { color: var(--orange); }
+
+    .handle {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--gray-400);
+      margin-bottom: 12px;
+    }
+
+    .bio {
+      font-size: 0.9rem;
+      color: var(--gray-500);
+      max-width: 360px;
+      margin: 0 auto;
+      border-left: 3px solid var(--orange);
+      padding-left: 12px;
+      text-align: left;
+    }
+
+    /* ── Links ── */
+    .links {
+      width: 100%;
+      max-width: 500px;
+      padding: 0 24px 48px;
+    }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gray-500);
+      margin-bottom: 12px;
+      margin-top: 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--gray-700);
+    }
+
+    .link-btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      border: 3px solid var(--gray-700);
+      background: var(--gray-800);
+      color: var(--white);
+      padding: 14px 18px;
+      margin-bottom: 10px;
+      font-family: var(--font-head);
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all var(--speed);
+      position: relative;
+      overflow: hidden;
+    }
+    .link-btn::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--orange);
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform var(--speed);
+    }
+    .link-btn:hover {
+      background: var(--black);
+      color: var(--orange);
+      border-color: var(--orange);
+      transform: translateX(4px);
+      box-shadow: -4px 4px 0 var(--orange);
+    }
+    .link-btn:hover::after { transform: scaleY(1); }
+
+    .link-btn i {
+      font-size: 1.1rem;
+      width: 24px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .link-meta {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--gray-500);
+      margin-left: auto;
+    }
+    .link-btn:hover .link-meta { color: var(--orange-l); }
+
+    .link-btn.accent {
+      background: var(--orange);
+      color: var(--black);
+      border-color: var(--orange);
+    }
+    .link-btn.accent:hover {
+      background: var(--black);
+      color: var(--orange);
+    }
+
+    /* ── Footer ── */
+    .footer {
+      margin-top: auto;
+      padding: 24px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--gray-600);
+    }
+    .footer a { color: var(--orange); text-decoration: none; }
+    .footer a:hover { text-decoration: underline; }
+
+    /* ── Responsive ── */
+    @media (max-width: 480px) {
+      .profile { padding: 32px 16px 24px; }
+      .links { padding: 0 16px 32px; }
+      .link-btn { padding: 12px 14px; font-size: 0.9rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <div class="profile">
+    <div class="avatar">
+      <img src="https://crii.me/assets/pfp.png" alt="Cri">
+    </div>
+    <div class="name">CRI<span>.</span></div>
+    <div class="handle">@crii.mp3 · crii.me</div>
+    <div class="bio">
+      Developer, artist and tinkerer building things at the intersection of code, creativity and chaos.
+    </div>
+  </div>
+
+  <div class="links">
+    <div class="section-label">Social</div>
+
+    <a class="link-btn accent" href="https://github.com/giocoliere" target="_blank" rel="noopener">
+      <i class="fa-brands fa-github"></i>
+      <span>GitHub</span>
+      <span class="link-meta">@giocoliere</span>
+    </a>
+    <a class="link-btn" href="https://x.com/giocolieredev" target="_blank" rel="noopener">
+      <i class="fa-brands fa-x-twitter"></i>
+      <span>Twitter / X</span>
+      <span class="link-meta">@giocolieredev</span>
+    </a>
+    <a class="link-btn" href="https://instagram.com/crii.mp3" target="_blank" rel="noopener">
+      <i class="fa-brands fa-instagram"></i>
+      <span>Instagram</span>
+      <span class="link-meta">@crii.mp3</span>
+    </a>
+    <a class="link-btn" href="https://soundcloud.com/giocoliere" target="_blank" rel="noopener">
+      <i class="fa-brands fa-soundcloud"></i>
+      <span>SoundCloud</span>
+      <span class="link-meta">@giocoliere</span>
+    </a>
+    <a class="link-btn" href="https://linkedin.com/in/giocoliere" target="_blank" rel="noopener">
+      <i class="fa-brands fa-linkedin-in"></i>
+      <span>LinkedIn</span>
+      <span class="link-meta">in/giocoliere</span>
+    </a>
+
+    <div class="section-label">Projects</div>
+
+    <a class="link-btn" href="https://crii.me" target="_blank" rel="noopener">
+      <i class="fa-solid fa-globe"></i>
+      <span>Portfolio & Website</span>
+      <span class="link-meta">crii.me</span>
+    </a>
+    <a class="link-btn" href="https://blog.crii.me" target="_blank" rel="noopener">
+      <i class="fa-solid fa-pen-nib"></i>
+      <span>Blog</span>
+      <span class="link-meta">blog.crii.me</span>
+    </a>
+    <a class="link-btn" href="https://status.crii.me" target="_blank" rel="noopener">
+      <i class="fa-solid fa-signal"></i>
+      <span>Status</span>
+      <span class="link-meta">status.crii.me</span>
+    </a>
+
+    <div class="section-label">Contact</div>
+
+    <a class="link-btn" href="mailto:hello@crii.me">
+      <i class="fa-solid fa-envelope"></i>
+      <span>Email me</span>
+      <span class="link-meta">hello@crii.me</span>
+    </a>
+    <a class="link-btn" href="https://crii.me/discord">
+      <i class="fa-brands fa-discord"></i>
+      <span>Discord</span>
+      <span class="link-meta">crii.me/discord</span>
+    </a>
+  </div>
+
+  <footer class="footer">
+    <a href="https://crii.me">crii.me</a> · © 2026
+  </footer>
+</body>
+
+</html>
