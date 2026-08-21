@@ -1,0 +1,9 @@
+# ════════════════════════════════════════════
+# robots.txt — bio.crii.me
+# ════════════════════════════════════════════
+
+User-agent: *
+Allow: /
+
+# ── Sitemaps ──────────────────────────────
+Sitemap: https://bio.crii.me/sitemap.xml
